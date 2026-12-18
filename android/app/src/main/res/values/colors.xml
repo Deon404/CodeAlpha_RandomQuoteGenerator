@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- brandInk in lib/worlds/worlds.dart: the logo intro starts on it -->
+    <color name="launch_background">#0D0D12</color>
+</resources>

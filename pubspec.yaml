@@ -1,0 +1,39 @@
+name: kotodama
+description: "Random anime quotes, each in its own animated world."
+publish_to: 'none'
+
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.11.5
+
+# No runtime packages on purpose: the app is offline and draws everything itself.
+dependencies:
+  flutter:
+    sdk: flutter
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true
+
+  assets:
+    - assets/data/quotes.json
+    - assets/characters/
+    - assets/sounds/
+
+  # Both fonts use the SIL Open Font License 1.1 (texts in assets/fonts/).
+  # Dela Gothic One is cut down to the nine kanji in lib/worlds/worlds.dart.
+  fonts:
+    - family: Barlow Condensed
+      fonts:
+        - asset: assets/fonts/BarlowCondensed-Medium.ttf
+          weight: 500
+        - asset: assets/fonts/BarlowCondensed-SemiBold.ttf
+          weight: 600
+    - family: Dela Gothic One
+      fonts:
+        - asset: assets/fonts/DelaGothicOne-Subset.ttf
