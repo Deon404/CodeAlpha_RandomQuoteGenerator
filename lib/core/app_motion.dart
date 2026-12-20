@@ -2,7 +2,11 @@ import 'package:flutter/animation.dart';
 
 /// Timing of the New Quote transition (docs/design.md, Motion).
 abstract final class AppMotion {
-  static const Duration transition = Duration(milliseconds: 2400);
+  static const Duration transition = Duration(milliseconds: 1800);
+
+  /// The very first quote is slower: the logo intro is timed to it. All the
+  /// intervals below are written for this length.
+  static const Duration firstTransition = Duration(milliseconds: 2400);
 
   /// Replaces the whole transition when the system asks for less motion.
   static const Duration crossFade = Duration(milliseconds: 200);
@@ -25,10 +29,17 @@ abstract final class AppMotion {
     curve: Curves.easeInOutCubic,
   );
 
+  /// The very first quote skips the part meant for the old quote and the ink,
+  /// so its portrait and words arrive as the intro has gone.
+  static const double firstStart = 400 / 2400;
+
+  /// Kanji and pattern of the very first world, once the intro has gone.
+  static const Interval firstWorld = Interval(900 / 2400, 1500 / 2400);
+
   /// The button takes the new colours as the ink leaves it.
   static const Interval buttonColour = Interval(150 / 2400, 600 / 2400);
 
-  static const Interval title = Interval(975 / 2400, 1575 / 2400);
+  static const Interval button = Interval(975 / 2400, 1575 / 2400);
   static const Interval portrait = Interval(
     900 / 2400,
     1650 / 2400,
@@ -38,11 +49,6 @@ abstract final class AppMotion {
   /// How far the portrait slides in, as a fraction of its width.
   static const double portraitSlide = 0.5;
 
-  static const Interval bar = Interval(
-    1650 / 2400,
-    1,
-    curve: Curves.easeOutCubic,
-  );
   static const Interval character = Interval(1800 / 2400, 1);
 
   /// Pattern entrances play while the ink finishes and the words arrive.
@@ -51,10 +57,6 @@ abstract final class AppMotion {
     2040 / 2400,
     curve: Curves.easeOutCubic,
   );
-
-  /// The jolt of a punch: distance in dp, and when it happens.
-  static const double kickDistance = 6;
-  static const Interval kick = Interval(1300 / 2400, 1700 / 2400);
 
   static const double wordRise = 16;
   static const double _wordsStart = 975 / 2400;

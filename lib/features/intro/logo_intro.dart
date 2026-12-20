@@ -3,11 +3,12 @@ import 'dart:math';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import 'flame_art.dart';
 import 'intro_motion.dart';
 import 'logo_art.dart';
 import 'logo_painter.dart';
 
-/// The animated name shown once when the app opens. A tap skips to the end.
+/// The animated name shown once when the app opens. A tap skips to the fire.
 ///
 /// With reduced motion it is left out.
 class LogoIntro extends StatefulWidget {
@@ -37,27 +38,30 @@ class _LogoIntroState extends State<LogoIntro>
         });
 
   LogoArt? _art;
+  FlameArt? _flame;
   double? _width;
   bool _revealed = false;
 
   /// How many of [IntroMotion.sounds] have had their turn.
   int _soundsDone = 0;
 
-  static const double _margin = 32;
-  static const double _maxWidth = 440;
+  /// The name is small, with empty space around it.
+  static const double _nameWidth = 0.6;
+  static const double _maxNameWidth = 320;
 
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-    final width = min(
-      MediaQuery.sizeOf(context).width - 2 * _margin,
-      _maxWidth,
-    );
+    final width = MediaQuery.sizeOf(context).width;
     // Some phones report no size until the first real frame.
     if (width > 0 && width != _width) {
       _width = width;
       _art?.dispose();
-      _art = LogoArt(width, MediaQuery.devicePixelRatioOf(context));
+      _art = LogoArt(
+        min(width * _nameWidth, _maxNameWidth),
+        MediaQuery.devicePixelRatioOf(context),
+      );
+      _flame = FlameArt(width);
     }
     if (MediaQuery.disableAnimationsOf(context)) {
       _progress.stop();
@@ -89,7 +93,7 @@ class _LogoIntroState extends State<LogoIntro>
 
   void _skip() {
     if (_progress.value < IntroMotion.skipTo) {
-      // Only the blade is still to be heard.
+      // Only the fire is still to be heard.
       _soundsDone = IntroMotion.sounds.length - 1;
       _progress.forward(from: IntroMotion.skipTo);
     }
@@ -104,7 +108,7 @@ class _LogoIntroState extends State<LogoIntro>
 
   @override
   Widget build(BuildContext context) {
-    final art = _art;
+    final art = _art, flame = _flame;
     return AnnotatedRegion<SystemUiOverlayStyle>(
       value: SystemUiOverlayStyle.light.copyWith(
         statusBarColor: Colors.transparent,
@@ -119,7 +123,9 @@ class _LogoIntroState extends State<LogoIntro>
           child: RepaintBoundary(
             child: CustomPaint(
               size: Size.infinite,
-              painter: art == null ? null : LogoPainter(art, _progress),
+              painter: art == null || flame == null
+                  ? null
+                  : LogoPainter(art, flame, _progress),
             ),
           ),
         ),

@@ -52,14 +52,14 @@ void main() {
     expect(played, [for (final s in IntroMotion.sounds) s.sound.name]);
   });
 
-  testWidgets('a skipped intro only plays the blade', (tester) async {
+  testWidgets('a skipped intro only plays the fire', (tester) async {
     await open(tester, intro: true);
     await tester.pump(const Duration(milliseconds: 100));
     await tester.tapAt(const Offset(200, 300));
     await tester.pump();
     await tester.pump(const Duration(seconds: 2));
     await tester.pump();
-    expect(played, ['slash']);
+    expect(played, ['burn']);
   });
 
   testWidgets('an accepted tap makes one sound, an ignored one none', (

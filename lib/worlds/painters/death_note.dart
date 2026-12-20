@@ -5,28 +5,21 @@ import 'package:flutter/material.dart';
 import '../../core/app_motion.dart';
 import '../anime_world.dart';
 
-/// A ruled notebook page with a red margin line.
+/// A faintly ruled notebook page.
 class NotebookLines extends CustomPainter {
   NotebookLines(this.world);
 
   final AnimeWorld world;
 
   static const double _spacing = 32;
-  static const double _margin = 12;
 
   @override
   void paint(Canvas canvas, Size size) {
     final rule = Paint()
-      ..color = world.text.withValues(alpha: 0.13)
+      ..color = world.text.withValues(alpha: 0.07)
       ..strokeWidth = 1;
     for (var y = _spacing * 3; y < size.height; y += _spacing) {
       canvas.drawLine(Offset(0, y), Offset(size.width, y), rule);
-    }
-    final margin = Paint()
-      ..color = world.accent.withValues(alpha: 0.55)
-      ..strokeWidth = 1.5;
-    for (final x in [_margin, _margin + 4]) {
-      canvas.drawLine(Offset(x, 0), Offset(x, size.height), margin);
     }
   }
 
@@ -47,10 +40,6 @@ class InkBlots extends CustomPainter {
   static const List<(double, double, double)> _blots = [
     (0.90, 0.135, 30),
     (0.79, 0.105, 7),
-    (0.97, 0.215, 11),
-    (0.825, 0.185, 4),
-    (0.76, 0.150, 2.5),
-    (0.93, 0.255, 3),
   ];
 
   /// Runs of ink below the big blot: x offset, width, length in dp.

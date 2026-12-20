@@ -13,7 +13,8 @@ import 'painters/solo_leveling.dart';
 
 /// Colours of the app icon and splash, shown before any world is chosen.
 const Color brandInk = Color(0xFF0D0D12);
-const Color brandPaper = Color(0xFFF4F1EC);
+const Color brandPaper = Color(0xFFFDF1DE);
+const Color brandFlame = Color(0xFFFD2068);
 
 /// The nine worlds. Colours are explained in docs/design.md.
 const List<AnimeWorld> worlds = [
@@ -42,7 +43,6 @@ const List<AnimeWorld> worlds = [
     onAccent: Color(0xFFFFFFFF),
     second: Color(0xFFFFFFFF),
     movingPattern: ImpactLines.new,
-    kick: true,
   ),
   AnimeWorld(
     id: 'solo_leveling',
@@ -71,7 +71,7 @@ const List<AnimeWorld> worlds = [
   ),
   AnimeWorld(
     id: 'parasyte',
-    title: 'Parasyte -the maxim-',
+    title: 'Parasyte',
     kanji: '寄',
     background: Color(0xFFE3E8DC),
     text: Color(0xFF1B2418),
@@ -79,7 +79,7 @@ const List<AnimeWorld> worlds = [
     accent: Color(0xFF8C1D3A),
     onAccent: Color(0xFFFFFFFF),
     second: Color(0xFF7E9A6C),
-    movingPattern: LivingCells.new,
+    movingPattern: LivingCell.new,
   ),
   AnimeWorld(
     id: 'jujutsu_kaisen',
@@ -91,7 +91,7 @@ const List<AnimeWorld> worlds = [
     accent: Color(0xFFE5383B),
     onAccent: Color(0xFF120304),
     second: Color(0xFF3D5AFE),
-    movingPattern: CursedOrbs.new,
+    movingPattern: InkCircle.new,
   ),
   AnimeWorld(
     id: 'demon_slayer',
@@ -103,7 +103,7 @@ const List<AnimeWorld> worlds = [
     accent: Color(0xFFFF8A5B),
     onAccent: Color(0xFF2A0F04),
     second: Color(0xFF4FB6C4),
-    movingPattern: WavesAndSlash.new,
+    movingPattern: BrushArc.new,
   ),
   AnimeWorld(
     id: 'naruto',
@@ -115,7 +115,7 @@ const List<AnimeWorld> worlds = [
     accent: Color(0xFF14213D),
     onAccent: Color(0xFFFFFFFF),
     second: Color(0xFFFFC85C),
-    movingPattern: SpiralAndLeaves.new,
+    movingPattern: BrushSpiral.new,
   ),
   AnimeWorld(
     id: 'one_piece',
@@ -127,7 +127,7 @@ const List<AnimeWorld> worlds = [
     accent: Color(0xFFFFD166),
     onAccent: Color(0xFF2A1C00),
     second: Color(0xFFE63946),
-    movingPattern: SeaAndRoute.new,
+    movingPattern: SeaAndBoat.new,
   ),
 ];
 

@@ -36,6 +36,10 @@ Do **one task at a time**. A task is done only when its "Done when" line is true
   - Done when: checked with TalkBack on a phone.
 - [x] **3.0 Logo intro** (asked for by the owner): animated name on opening, as in design.md.
   - Done when: it plays once, a tap skips it, and reduced motion leaves it out.
+- [x] **3.0b Simpler intro** (asked for by the owner): one sweep, then a fire in the icon's colours, as in design.md.
+  - Done when: every phase has been looked at on a phone or emulator.
+- [x] **3.0c Minimal quote screen** (asked for by the owner): one signature per world, as in design.md.
+  - Done when: all nine worlds and the New Quote motion have been looked at, and tests pass.
 - [x] **3.4 Icon and splash**: as in design.md.
   - Done when: no white flash between the splash and the first world.
 

@@ -28,7 +28,7 @@ void main() {
     tester,
   ) async {
     await open(tester);
-    for (var ms = 0; ms < IntroMotion.shatter - 100; ms += 100) {
+    for (var ms = 0; ms < IntroMotion.revealAt - 100; ms += 100) {
       expect(find.byType(LogoIntro), findsOneWidget);
       expect(find.byType(QuotePage), findsNothing);
       await tester.pump(const Duration(milliseconds: 100));
@@ -37,7 +37,7 @@ void main() {
     await tester.pump(const Duration(milliseconds: 200));
     await tester.pump();
     expect(find.byType(QuotePage), findsOneWidget);
-    expect(find.byType(LogoIntro), findsOneWidget, reason: 'pieces still fly');
+    expect(find.byType(LogoIntro), findsOneWidget, reason: 'still burning');
 
     await tester.pump(const Duration(seconds: 1));
     await tester.pump();
@@ -45,13 +45,15 @@ void main() {
     expect(find.byType(QuotePage), findsOneWidget);
   });
 
-  testWidgets('a tap skips to the cut', (tester) async {
+  testWidgets('a tap skips to the fire', (tester) async {
     await open(tester);
     await tester.pump(const Duration(milliseconds: 500));
     await tester.tapAt(const Offset(200, 300));
     await tester.pump();
     await tester.pump(
-      const Duration(milliseconds: IntroMotion.total - IntroMotion.slash + 50),
+      const Duration(
+        milliseconds: IntroMotion.total - IntroMotion.burnStart + 50,
+      ),
     );
     await tester.pump();
     expect(find.byType(LogoIntro), findsNothing);

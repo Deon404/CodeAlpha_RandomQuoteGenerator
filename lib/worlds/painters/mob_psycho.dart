@@ -5,10 +5,9 @@ import 'dart:ui' show VertexMode, Vertices;
 import 'package:flutter/material.dart';
 
 import '../../core/app_motion.dart';
-import '../../core/app_text.dart';
 import '../anime_world.dart';
 
-/// Wavy bands of psychic energy, and a counter that runs up to 100%.
+/// A few wide, faint bands of psychic energy.
 class PsychicBands extends CustomPainter {
   PsychicBands(this.world, this.entrance, this.idle)
     : super(repaint: Listenable.merge([entrance, idle]));
@@ -18,7 +17,7 @@ class PsychicBands extends CustomPainter {
   final Animation<double> idle;
 
   static const Offset _focus = Offset(0.70, 0.30);
-  static const double _step = 34;
+  static const double _step = 84;
 
   /// Bands repeat after this many: teal, empty, pink, empty.
   static const int _cycle = 4;
@@ -47,7 +46,7 @@ class PsychicBands extends CustomPainter {
       final outer = min(reach, (i + 1 + shift) * _step);
       if (outer <= inner) continue;
       final color = i % _cycle == 0 ? world.second : world.accent;
-      paint.color = color.withValues(alpha: 0.17);
+      paint.color = color.withValues(alpha: 0.13);
       // Triangles touch only the band itself. A path with a hole would make
       // the GPU go over the whole screen for every band.
       final band = Vertices.raw(VertexMode.triangleStrip, _band(inner, outer));
@@ -55,7 +54,6 @@ class PsychicBands extends CustomPainter {
       band.dispose();
     }
     canvas.restore();
-    _counter(canvas, size, t);
   }
 
   /// The strip between two wavy lines about [inner] and [outer] from the
@@ -81,22 +79,6 @@ class PsychicBands extends CustomPainter {
           0.13 * sin(3 * angle + radius / 260) +
           0.06 * sin(7 * angle - radius / 200) +
           0.03 * sin(11 * angle + radius / 150));
-
-  void _counter(Canvas canvas, Size size, double t) {
-    final painter = TextPainter(
-      text: TextSpan(
-        text: '${(t * 100).round()}%',
-        style: AppText.character.copyWith(fontSize: 38, color: world.accent),
-      ),
-      textDirection: TextDirection.ltr,
-    )..layout();
-    painter
-      ..paint(
-        canvas,
-        Offset(size.width - 18 - painter.width, size.height * 0.125),
-      )
-      ..dispose();
-  }
 
   @override
   bool shouldRepaint(PsychicBands old) =>

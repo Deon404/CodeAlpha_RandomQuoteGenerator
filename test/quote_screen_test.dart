@@ -19,6 +19,10 @@ class _FakeRepository extends QuoteRepository {
   Future<List<Quote>> load() async => quotes;
 }
 
+/// The line below the quote: who says it, and in which anime.
+Finder speaker(Quote quote) =>
+    find.text('${quote.character} · ${worldFor(quote.anime).title}');
+
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
   late List<Quote> quotes;
@@ -65,11 +69,7 @@ void main() {
     for (var i = 0; i < quotes.length; i++) {
       final quote = shown(tester);
       seen.add(quote.id);
-      expect(find.text(quote.character), findsOneWidget);
-      expect(
-        find.text(worldFor(quote.anime).title.toUpperCase()),
-        findsOneWidget,
-      );
+      expect(speaker(quote), findsOneWidget);
       await tester.tap(find.text('New Quote'));
       await _settle(tester);
       expect(shown(tester).id, isNot(quote.id));
@@ -99,9 +99,9 @@ void main() {
       final button = tester.getRect(find.byType(FilledButton));
       expect(screen.expandToInclude(button), screen, reason: quote.id);
 
-      await tester.ensureVisible(find.text(quote.character));
+      await tester.ensureVisible(speaker(quote));
       await tester.pump();
-      final name = tester.getRect(find.text(quote.character));
+      final name = tester.getRect(speaker(quote));
       expect(name.bottom, lessThanOrEqualTo(button.top), reason: quote.id);
       expect(name.right, lessThanOrEqualTo(320), reason: quote.id);
     }
@@ -136,7 +136,7 @@ void main() {
       }
       await _settle(tester);
       final quote = shown(tester); // Fails if two quotes are still there.
-      expect(find.text(quote.character), findsOneWidget);
+      expect(speaker(quote), findsOneWidget);
       expect(find.byType(QuotePage), findsOneWidget);
     }
   });
@@ -153,7 +153,7 @@ void main() {
     await tester.pump();
     final second = incoming();
 
-    await tester.pump(const Duration(milliseconds: 1200));
+    await tester.pump(const Duration(milliseconds: 1000));
     await tester.tap(button);
     await tester.pump();
     expect(incoming(), second, reason: 'ink still spreading');
@@ -194,7 +194,9 @@ void main() {
 
         await tester.tap(find.text('New Quote'));
         await tester.pump();
-        await tester.pump(const Duration(milliseconds: 2399));
+        await tester.pump(
+          AppMotion.transition - const Duration(milliseconds: 1),
+        );
         final last = find.text(quote.text.split(' ').last).last;
         expect(
           tester.getRect(last).bottom,

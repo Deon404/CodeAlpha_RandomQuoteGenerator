@@ -21,12 +21,6 @@ def noise(t):
     return rng.uniform(-1, 1, len(t))
 
 
-def glide(start, end, t, fall):
-    """Sine that slides from one pitch to another."""
-    pitch = end + (start - end) * np.exp(-t / fall)
-    return np.sin(2 * np.pi * np.cumsum(pitch) / RATE)
-
-
 def band(signal, centre, q):
     """Band-pass filter whose centre can move over time."""
     centre = np.broadcast_to(centre, signal.shape)
@@ -69,17 +63,6 @@ def tap():
     save("tap", s, 0.5)
 
 
-def hit():
-    """A drum with a bright edge. The middle tones carry on phone speakers."""
-    t = time(0.6)
-    s = 0.7 * glide(190, 68, t, 0.035) * np.exp(-t / 0.14)
-    s += 1.1 * glide(620, 290, t, 0.03) * np.exp(-t / 0.11)
-    s += 0.9 * band(noise(t), 1700, 1.2) * np.exp(-t / 0.025)
-    for pitch in (2350, 3520, 4710):
-        s += 0.07 * np.sin(2 * np.pi * pitch * t) * np.exp(-t / 0.11)
-    save("hit", np.tanh(1.8 * s), 0.75)
-
-
 def swish():
     """Air moving past, a little brighter as it goes."""
     t = time(0.32)
@@ -90,30 +73,22 @@ def swish():
     save("swish", (s + 0.1 * tone) * shape, 0.5)
 
 
-def slash():
-    """The blade, its ring, and 160 ms later the name breaking apart."""
+def burn():
+    """A flame catching and rushing upwards, with a few soft crackles."""
     t = time(1.6)
-    s = np.zeros_like(t)
-    c = time(0.17)
-    x = c / c[-1]
-    add(s, band(noise(c), 1500 + 5000 * x, 1.6) * np.sin(np.pi * x**0.6) ** 1.2, 0)
-    ring = time(1.0)
-    for pitch, level in ((2130, 1), (3390, 0.8), (4870, 0.55), (5630, 0.4)):
-        wave_ = np.sin(2 * np.pi * pitch * ring) * np.exp(-ring * pitch / 750)
-        add(s, 0.28 * level * wave_, 0.05)
-    b = time(0.4)
-    burst = band(noise(b), 3800, 0.8) * np.exp(-b / 0.06)
-    add(s, burst + 0.8 * glide(240, 80, b, 0.03) * np.exp(-b / 0.09), 0.16)
-    for _ in range(70):
-        at = 0.16 + min(rng.exponential(0.28), 1.2)
-        p = time(0.16)
-        ping = np.sin(2 * np.pi * rng.uniform(2200, 7600) * p)
-        ping *= np.exp(-p / rng.uniform(0.008, 0.045))
-        add(s, rng.uniform(0.08, 0.3) * np.exp(-(at - 0.16) / 0.5) * ping, at)
-    save("slash", np.tanh(1.2 * s), 0.8)
+    x = t / t[-1]
+    shape = np.minimum(x / 0.35, 1) ** 1.5 * (1 - x) ** 1.2
+    flutter = 1 + 0.25 * np.sin(2 * np.pi * 13 * t) * np.sin(2 * np.pi * 5 * t)
+    s = band(noise(t), 380 + 900 * x, 0.9) + 0.35 * band(noise(t), 2200, 0.8)
+    s *= shape * flutter
+    for _ in range(14):
+        c = time(0.02)
+        crackle = noise(c) * np.exp(-c / 0.003)
+        add(s, rng.uniform(0.05, 0.16) * crackle, rng.uniform(0.2, 1.25))
+    save("burn", s, 0.6)
 
 
 if __name__ == "__main__":
     OUT.mkdir(parents=True, exist_ok=True)
-    for make in (tap, hit, swish, slash):
+    for make in (tap, swish, burn):
         make()

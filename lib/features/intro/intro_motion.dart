@@ -4,40 +4,31 @@ import '../../core/app_sound.dart';
 
 /// Timing of the logo intro, in milliseconds (docs/design.md, Logo intro).
 abstract final class IntroMotion {
-  static const int total = 4700;
+  static const int total = 3250;
   static const Duration duration = Duration(milliseconds: total);
 
-  /// Letters light up two at a time: KO, TO, DA, MA.
-  static const int pairsStart = 300;
-  static const int pairStep = 430;
+  /// The name appears in one sweep, then holds still.
+  static const int sweepStart = 200;
+  static const int sweepLength = 700;
 
-  /// Then colours sweep across the whole name, one after another.
-  static const int fillsStart = 2150;
-  static const int fillStep = 320;
-  static const int fillLength = 270;
+  /// Fire climbs until the whole screen is pink. A tap jumps to its start.
+  static const int burnStart = 1400;
+  static const int burnLength = 1300;
+  static const double skipTo = burnStart / total;
 
-  /// The blade crosses, and the name breaks apart.
-  static const int slash = 3800;
-  static const int shatter = 3960;
+  /// The first quote is built here, while the plain pink screen holds still,
+  /// so that the work cannot make the fire stutter.
+  static const int revealAt = burnStart + burnLength;
+  static const double reveal = revealAt / total;
 
-  /// The first quote starts under the flying pieces.
-  static const double reveal = shatter / total;
-
-  /// Where a tap jumps to.
-  static const double skipTo = slash / total;
+  /// The pink fades into the colour of the first world.
+  static const int fadeStart = revealAt + 100;
+  static const int fadeLength = total - fadeStart;
 
   /// What is heard, when, and at what pitch, in order of time.
   static const List<({int ms, AppSound sound, double rate})> sounds = [
-    (ms: pairsStart, sound: AppSound.hit, rate: 1),
-    (ms: pairsStart + pairStep, sound: AppSound.hit, rate: 1.12),
-    (ms: pairsStart + 2 * pairStep, sound: AppSound.hit, rate: 1.26),
-    (ms: pairsStart + 3 * pairStep, sound: AppSound.hit, rate: 1.5),
-    (ms: fillsStart, sound: AppSound.swish, rate: 0.9),
-    (ms: fillsStart + fillStep, sound: AppSound.swish, rate: 1),
-    (ms: fillsStart + 2 * fillStep, sound: AppSound.swish, rate: 1.12),
-    (ms: fillsStart + 3 * fillStep, sound: AppSound.swish, rate: 1.26),
-    (ms: fillsStart + 4 * fillStep, sound: AppSound.swish, rate: 1.41),
-    (ms: slash, sound: AppSound.slash, rate: 1),
+    (ms: sweepStart, sound: AppSound.swish, rate: 0.9),
+    (ms: burnStart, sound: AppSound.burn, rate: 1),
   ];
 
   /// Progress from 0 to 1 of something that starts at [start] ms.

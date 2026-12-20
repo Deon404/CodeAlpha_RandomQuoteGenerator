@@ -5,9 +5,8 @@ import 'package:flutter/services.dart';
 /// The names must match the files; MainActivity.kt loads them at start.
 enum AppSound {
   tap,
-  hit,
   swish,
-  slash;
+  burn;
 
   static const MethodChannel channel = MethodChannel('kotodama/sound');
 

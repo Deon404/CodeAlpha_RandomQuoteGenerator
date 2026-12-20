@@ -2,16 +2,14 @@ import 'dart:math';
 
 import 'package:flutter/material.dart';
 
-import '../../../core/app_motion.dart';
 import '../../../core/app_spacing.dart';
-import '../../../core/app_text.dart';
 import '../../../data/quote.dart';
 import '../../../worlds/anime_world.dart';
 import 'character_portrait.dart';
 import 'quote_text.dart';
 import 'world_background.dart';
 
-/// The words on screen: anime name, quote and character.
+/// The portrait, the quote and who says it.
 class QuotePage extends StatelessWidget {
   const QuotePage({
     super.key,
@@ -37,14 +35,6 @@ class QuotePage extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        FadeTransition(
-          opacity: reveal.drive(CurveTween(curve: AppMotion.title)),
-          child: Text(
-            world.title.toUpperCase(),
-            style: AppText.animeName.copyWith(color: world.muted),
-          ),
-        ),
-        const SizedBox(height: AppSpacing.sm),
         Expanded(
           child: LayoutBuilder(
             builder: (context, constraints) {

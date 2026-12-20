@@ -1,5 +1,3 @@
-import 'dart:math';
-
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
@@ -87,8 +85,16 @@ class _QuoteScreenState extends State<QuoteScreen>
       );
     });
     _transition
-      ..duration = _crossFading ? AppMotion.crossFade : AppMotion.transition
-      ..forward(from: 0);
+      ..duration = _length()
+      ..forward(
+        from: _previous == null && !_crossFading ? AppMotion.firstStart : 0,
+      );
+  }
+
+  /// The first quote keeps the full length, which the logo intro is timed to.
+  Duration _length() {
+    if (_crossFading) return AppMotion.crossFade;
+    return _previous == null ? AppMotion.firstTransition : AppMotion.transition;
   }
 
   /// The old world is not drawn any more once the new one covers it.
@@ -157,12 +163,22 @@ class _QuoteScreenState extends State<QuoteScreen>
             ),
           if (_crossFading)
             FadeTransition(opacity: _transition, child: background)
+          else if (current.serial == 1)
+            // The logo intro fades into the plain colour of the first world.
+            ColoredBox(
+              color: current.world.background,
+              child: FadeTransition(
+                opacity: _transition.drive(
+                  CurveTween(curve: AppMotion.firstWorld),
+                ),
+                child: background,
+              ),
+            )
           else
             InkReveal(
               progress: _flood,
               origin: _inkOrigin,
               seed: current.serial,
-              rimColor: current.world.accent,
               child: background,
             ),
           SafeArea(child: _content(current, previous)),
@@ -203,16 +219,12 @@ class _QuoteScreenState extends State<QuoteScreen>
                       opacity: _crossFading
                           ? _transition
                           : kAlwaysCompleteAnimation,
-                      child: _Kick(
-                        enabled: current.world.kick && !_crossFading,
-                        animation: _transition,
-                        child: QuotePage(
-                          quote: current.quote,
-                          world: current.world,
-                          reveal: _crossFading
-                              ? kAlwaysCompleteAnimation
-                              : _transition,
-                        ),
+                      child: QuotePage(
+                        quote: current.quote,
+                        world: current.world,
+                        reveal: _crossFading
+                            ? kAlwaysCompleteAnimation
+                            : _transition,
                       ),
                     ),
                   ],
@@ -266,7 +278,7 @@ class _QuoteScreenState extends State<QuoteScreen>
         final t = AppMotion.buttonColour.transform(_transition.value);
         return Opacity(
           opacity: _current!.serial == 1
-              ? AppMotion.title.transform(_transition.value)
+              ? AppMotion.button.transform(_transition.value)
               : 1,
           child: NewQuoteButton(
             key: _buttonKey,
@@ -289,33 +301,6 @@ class _QuoteScreenState extends State<QuoteScreen>
       statusBarBrightness: background,
       systemNavigationBarColor: Colors.transparent,
       systemNavigationBarIconBrightness: icons,
-    );
-  }
-}
-
-/// Jolts [child] once as the punch lands.
-class _Kick extends StatelessWidget {
-  const _Kick({
-    required this.enabled,
-    required this.animation,
-    required this.child,
-  });
-
-  final bool enabled;
-  final Animation<double> animation;
-  final Widget child;
-
-  @override
-  Widget build(BuildContext context) {
-    if (!enabled) return child;
-    return AnimatedBuilder(
-      animation: animation,
-      builder: (context, child) {
-        final t = AppMotion.kick.transform(animation.value);
-        final push = AppMotion.kickDistance * sin(t * 3 * pi) * (1 - t);
-        return Transform.translate(offset: Offset(push, push), child: child);
-      },
-      child: child,
     );
   }
 }

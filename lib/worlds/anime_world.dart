@@ -39,7 +39,6 @@ class AnimeWorld {
     this.stillPattern,
     this.movingPattern,
     this.textEntrance = TextEntrance.rise,
-    this.kick = false,
   });
 
   /// Matches `anime` in quotes.json.
@@ -54,7 +53,7 @@ class AnimeWorld {
   final Color text;
   final Color muted;
 
-  /// Button, accent bar and shapes. Not for text.
+  /// Button and shapes. Not for text.
   final Color accent;
   final Color onAccent;
 
@@ -64,9 +63,6 @@ class AnimeWorld {
   final StillPattern? stillPattern;
   final MovingPattern? movingPattern;
   final TextEntrance textEntrance;
-
-  /// Whether the words are jolted once, as by a punch.
-  final bool kick;
 
   /// Dark when the world uses light text, so system icons match the text.
   Brightness get brightness =>

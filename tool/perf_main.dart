@@ -12,6 +12,7 @@ import 'package:flutter/services.dart';
 import 'package:kotodama/app.dart';
 import 'package:kotodama/data/quote.dart';
 import 'package:kotodama/data/quote_repository.dart';
+import 'package:kotodama/features/intro/intro_motion.dart';
 
 const _only = String.fromEnvironment('WORLDS');
 const _worlds = [
@@ -45,7 +46,7 @@ Future<void> main() async {
   binding.addTimingsCallback(_frames.addAll);
 
   runApp(KotodamaApp(key: UniqueKey()));
-  await _measure('intro', const Duration(milliseconds: 4700));
+  await _measure('intro', IntroMotion.duration);
   for (final anime in _only.isEmpty ? _worlds : _only.split(',')) {
     runApp(
       KotodamaApp(

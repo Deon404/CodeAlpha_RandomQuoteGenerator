@@ -96,7 +96,6 @@ void main() {
   });
 
   test('words stay readable on every pattern', () async {
-    const title = Rect.fromLTRB(0.06, 0.085, 0.5, 0.11);
     const besidePortrait = Rect.fromLTRB(0.06, 0.57, 0.94, 0.81);
     const wholePage = Rect.fromLTRB(0.06, 0.13, 0.94, 0.85);
     final problems = <String>[];
@@ -104,7 +103,7 @@ void main() {
       final wash = world.background.withValues(
         alpha: WorldBackground.quietWash,
       );
-      var worstTitle = 21.0, worstQuote = 21.0, worstAlone = 21.0;
+      var worstName = 21.0, worstQuote = 21.0, worstAlone = 21.0;
       for (final idle in [0.0, 0.2, 0.4, 0.6, 0.8]) {
         final pixels = await _paint(
           world,
@@ -112,9 +111,9 @@ void main() {
           idle,
           background: world.background,
         );
-        worstTitle = min(
-          worstTitle,
-          _worstContrast(pixels, title, world.muted, null),
+        worstName = min(
+          worstName,
+          _worstContrast(pixels, besidePortrait, world.muted, null),
         );
         worstQuote = min(
           worstQuote,
@@ -126,7 +125,7 @@ void main() {
         );
       }
       for (final (name, worst) in [
-        ('title', worstTitle),
+        ('name', worstName),
         ('quote', worstQuote),
         ('quote without portrait', worstAlone),
       ]) {

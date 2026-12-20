@@ -37,18 +37,14 @@ class CharacterPortrait extends StatelessWidget {
           child: RepaintBoundary(
             child: AspectRatio(
               aspectRatio: aspectRatio,
-              child: CustomPaint(
-                painter: _PanelPainter(world.accent, filled: true),
-                foregroundPainter: _PanelPainter(world.text, filled: false),
-                child: ClipPath(
-                  clipper: const _PanelClipper(),
-                  child: Image.asset(
-                    QuoteRepository.portraitPath(name),
-                    fit: BoxFit.cover,
-                    alignment: Alignment.topCenter,
-                    filterQuality: FilterQuality.medium,
-                    errorBuilder: (_, _, _) => ColoredBox(color: world.accent),
-                  ),
+              child: ClipPath(
+                clipper: const _PanelClipper(),
+                child: Image.asset(
+                  QuoteRepository.portraitPath(name),
+                  fit: BoxFit.cover,
+                  alignment: Alignment.topCenter,
+                  filterQuality: FilterQuality.medium,
+                  errorBuilder: (_, _, _) => ColoredBox(color: world.accent),
                 ),
               ),
             ),
@@ -75,32 +71,4 @@ class _PanelClipper extends CustomClipper<Path> {
 
   @override
   bool shouldReclip(_PanelClipper old) => false;
-}
-
-/// The offset block behind the panel, or the line around it.
-class _PanelPainter extends CustomPainter {
-  _PanelPainter(this.color, {required this.filled});
-
-  final Color color;
-  final bool filled;
-
-  static const Offset _blockOffset = Offset(10, 8);
-  static const double _lineWidth = 3;
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    final paint = Paint()..color = color;
-    if (filled) {
-      canvas.drawPath(_panel(size).shift(_blockOffset), paint);
-    } else {
-      paint
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = _lineWidth;
-      canvas.drawPath(_panel(size), paint);
-    }
-  }
-
-  @override
-  bool shouldRepaint(_PanelPainter old) =>
-      old.color != color || old.filled != filled;
 }

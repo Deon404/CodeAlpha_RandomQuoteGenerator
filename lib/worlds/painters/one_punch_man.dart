@@ -7,7 +7,7 @@ import 'package:flutter/material.dart';
 import '../../core/app_motion.dart';
 import '../anime_world.dart';
 
-/// Speed lines bursting from behind the portrait, over breathing halftone.
+/// A few speed lines from behind the portrait, and halftone in one corner.
 class ImpactLines extends CustomPainter {
   ImpactLines(this.world, this.entrance, this.idle)
     : super(repaint: Listenable.merge([entrance, idle]));
@@ -24,7 +24,7 @@ class ImpactLines extends CustomPainter {
   static const int _dotSizes = 10;
 
   Size? _laidOutFor;
-  final List<Path> _lines = [];
+  final Path _lines = Path();
   final List<Float32List> _dots = [];
 
   @override
@@ -44,17 +44,15 @@ class ImpactLines extends CustomPainter {
 
     // The burst grows out of the focus, then holds.
     final focus = _focus.scale(size.width, size.height);
-    final white = Paint()..color = world.second.withValues(alpha: 0.62);
-    final dark = Paint()..color = world.text.withValues(alpha: 0.85);
+    final white = Paint()..color = world.second.withValues(alpha: 0.5);
     canvas
       ..save()
       ..clipRect(Offset.zero & size)
       ..translate(focus.dx, focus.dy)
       ..scale(t);
-    for (var i = 0; i < _lines.length; i++) {
-      canvas.drawPath(_lines[i], i.isEven ? white : dark);
-    }
-    canvas.restore();
+    canvas
+      ..drawPath(_lines, white)
+      ..restore();
   }
 
   void _layOut(Size size) {
@@ -62,29 +60,20 @@ class ImpactLines extends CustomPainter {
     final random = Random(1);
     final reach = size.longestSide * 1.2;
 
-    _lines.clear();
-    const count = 44;
+    _lines.reset();
+    const count = 14;
     for (var i = 0; i < count; i++) {
-      final angle = (i + random.nextDouble() * 0.7) / count * 2 * pi;
-      final isWhite = i.isEven;
-      // Dark lines stay clear of the quote below and the title top left.
-      final nearWords = sin(angle) > 0.12 || cos(angle) < 0.15;
-      if (!isWhite && nearWords) {
-        _lines.add(Path());
-        continue;
-      }
+      final angle = (i + random.nextDouble() * 0.5) / count * 2 * pi;
       final start = size.width * (0.40 + random.nextDouble() * 0.22);
-      final halfWidth = (isWhite ? 0.022 : 0.009) * (0.5 + random.nextDouble());
-      _lines.add(
-        Path()..addPolygon([
-          Offset.fromDirection(angle, start),
-          Offset.fromDirection(angle - halfWidth, reach),
-          Offset.fromDirection(angle + halfWidth, reach),
-        ], true),
-      );
+      final halfWidth = 0.018 * (0.5 + random.nextDouble());
+      _lines.addPolygon([
+        Offset.fromDirection(angle, start),
+        Offset.fromDirection(angle - halfWidth, reach),
+        Offset.fromDirection(angle + halfWidth, reach),
+      ], true);
     }
 
-    // Halftone: dots grow towards the top right and bottom left corners.
+    // Halftone: dots grow towards the top right corner.
     final bySize = List.generate(_dotSizes, (_) => <double>[]);
     var row = 0;
     for (var y = 0.0; y < size.height + _dotSpacing; y += _dotSpacing / 2) {
@@ -94,9 +83,7 @@ class ImpactLines extends CustomPainter {
         x += _dotSpacing
       ) {
         final u = x / size.width, v = y / size.height;
-        final topRight = 1 - Offset(1 - u, v * 1.9).distance / 0.75;
-        final bottomLeft = 1 - Offset(u, (1 - v) * 3.2).distance / 0.95;
-        final strength = max(topRight, bottomLeft);
+        final strength = 1 - Offset(1 - u, v * 1.9).distance / 0.75;
         final index = (strength * _dotSizes).floor();
         if (index < 0) continue;
         bySize[min(index, _dotSizes - 1)].addAll([x, y]);

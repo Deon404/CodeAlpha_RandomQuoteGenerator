@@ -27,14 +27,14 @@ abstract final class AppText {
     height: 1.2,
   );
 
+  /// Follows the character on the same line.
   static const TextStyle animeName = TextStyle(
     inherit: false,
     textBaseline: TextBaseline.alphabetic,
     fontFamily: family,
-    fontSize: 16,
+    fontSize: 20,
     fontWeight: FontWeight.w500,
     height: 1.2,
-    letterSpacing: 1.2,
   );
 
   static const TextStyle button = TextStyle(

@@ -26,8 +26,17 @@ class QuoteText extends StatelessWidget {
   /// The whole transition, from 0 to 1.
   final Animation<double> reveal;
 
-  static const double _barSpace =
-      AppSpacing.md + AppSpacing.accentBarHeight + AppSpacing.sm;
+  /// Who says it, and in which anime.
+  TextSpan get _speaker => TextSpan(
+    text: quote.character,
+    style: AppText.character.copyWith(color: world.text),
+    children: [
+      TextSpan(
+        text: ' · ${world.title}',
+        style: AppText.animeName.copyWith(color: world.muted),
+      ),
+    ],
+  );
 
   @override
   Widget build(BuildContext context) {
@@ -55,23 +64,10 @@ class QuoteText extends StatelessWidget {
                   reveal: reveal,
                   entrance: world.textEntrance,
                 ),
-                const SizedBox(height: AppSpacing.md),
-                ScaleTransition(
-                  scale: reveal.drive(CurveTween(curve: AppMotion.bar)),
-                  alignment: Alignment.centerLeft,
-                  child: Container(
-                    width: AppSpacing.accentBarWidth,
-                    height: AppSpacing.accentBarHeight,
-                    color: world.accent,
-                  ),
-                ),
                 const SizedBox(height: AppSpacing.sm),
                 FadeTransition(
                   opacity: reveal.drive(CurveTween(curve: AppMotion.character)),
-                  child: Text(
-                    quote.character,
-                    style: AppText.character.copyWith(color: world.text),
-                  ),
+                  child: Text.rich(_speaker),
                 ),
               ],
             ),
@@ -83,10 +79,14 @@ class QuoteText extends StatelessWidget {
 
   double _fitSize(BoxConstraints constraints, TextScaler scaler) {
     final width = constraints.maxWidth;
-    final name = _measure(quote.character, AppText.character, width, scaler);
+    final name = TextPainter(
+      text: _speaker,
+      textDirection: TextDirection.ltr,
+      textScaler: scaler,
+    )..layout(maxWidth: width);
     final nameHeight = name.height;
     name.dispose();
-    final room = constraints.maxHeight - _barSpace - nameHeight;
+    final room = constraints.maxHeight - AppSpacing.sm - nameHeight;
 
     for (final size in AppText.quoteSizes) {
       final style = AppText.quote.copyWith(fontSize: size);

@@ -12,16 +12,15 @@ Three rules keep it minimal:
 ## Layout (portrait)
 ```
 ┌──────────────────────────┐
-│ DEATH NOTE               │  anime name, small, top left
+│ ╱▔▔▔▔▔▔▔▔╲               │  portrait, slanted, no frame
+│ │portrait│   (signature) │  the world's one signature beside it
+│ ╲________╱               │
 │                          │
-│                    死    │  giant kanji, cropped by the right edge,
-│                          │  8% opacity, part of the background
 │ The quote, large,        │
-│ left aligned, up to      │  vertically centred
+│ left aligned, up to      │  vertically centred in its space
 │ six lines.               │
 │                          │
-│ ━━                       │  accent bar, 32 × 4
-│ L Lawliet                │  character name, clearly readable
+│ L Lawliet · Death Note   │  one line: who, and which anime
 │                          │
 │ [      New Quote       ] │  full width, 56 high, in thumb reach
 └──────────────────────────┘
@@ -31,9 +30,9 @@ Three rules keep it minimal:
 - Quiet zone: beside a portrait, patterns stay calm where the words are. Without one, the middle
   of the screen is washed 82% towards the background colour; with text above 130%, all of it.
 - No cards, shadows, app bar or menu.
-- Character portrait: a slanted manga panel above the quote, left aligned so the kanji shows
-  beside it. Accent-coloured block offset behind it, 3 dp border in the text colour.
-  Left out when there is no image, the screen is too short, or system text is above 130%.
+- Character portrait: a slanted manga panel above the quote, left aligned, without border or
+  block. Left out when there is no image, the screen is too short, or system text is above 130%.
+- Giant kanji, cropped by the right edge at 8% opacity: only where no portrait is shown.
 
 ## Worlds
 Text and button pairs below were measured and pass WCAG AA (4.5:1).
@@ -50,20 +49,22 @@ Text and button pairs below were measured and pass WCAG AA (4.5:1).
 | Naruto | `#F47B20` | `#1C0F04` | `#3D2209` | `#14213D` | `#FFFFFF` | `#FFC85C` |
 | One Piece | `#0F5E9C` | `#FFFFFF` | `#DDEEFB` | `#FFD166` | `#2A1C00` | `#E63946` |
 
-Text uses only Text or Muted. Accent is for the button, the bar and shapes. Second is for the
-pattern only. Anime name uses Muted; quote and character name use Text.
+Text uses only Text or Muted. Accent is for the button and shapes. Second is for the
+pattern only. The anime name uses Muted; quote and character name use Text.
 
-| World | Kanji | Pattern | Entrance (once) | Idle (slow) |
+One signature per world. Before adding a shape, take one away.
+
+| World | Kanji | Signature | Entrance (once) | Idle (slow) |
 |---|---|---|---|---|
-| Death Note | 死 death | Ruled notebook page, red margin line, ink blots | Text writes in from left to right | One ink blot spreads |
-| One Punch Man | 拳 fist | Halftone dots, speed lines from one point | Lines burst out, screen kicks 6 dp once | Halftone breathes |
-| Solo Leveling | 影 shadow | Thin system-window frame, shadow flames rising from below | Frame draws itself, then text snaps in | Shadow flames lick, sparks rise |
-| Mob Psycho 100 | 心 heart | Wavy psychedelic contour bands | Counter runs 0 → 100%, bands ripple out | Bands drift |
-| Parasyte | 寄 from 寄生 | Organic cells with curved veins | A blob splits into cells, one opens an eye | Cells squash and stretch, the eye looks around and blinks |
-| Jujutsu Kaisen | 呪 curse | Brushed ink circle and strokes, red and blue orbs | Ink circle brushes itself closed | Orbs orbit slowly |
-| Demon Slayer | 刃 blade | Seigaiha waves and one brushed arc | Arc slashes across, waves follow | Waves roll |
-| Naruto | 忍 endure | Large hand-drawn spiral, drifting leaves | Smoke puff, spiral unwinds | Leaves fall |
-| One Piece | 海 sea | Layered waves with a small boat, sun rays, dotted map route | Wave rises, route draws itself | Waves bob |
+| Death Note | 死 death | Ink blot running down, on faintly ruled paper | Text writes in from left to right | The blot swells |
+| One Punch Man | 拳 fist | Halftone in the top right corner, a few white speed lines | Lines burst out | Halftone breathes |
+| Solo Leveling | 影 shadow | Thin system-window frame, low shadow flames | Frame draws itself, then text snaps in | Flames lick |
+| Mob Psycho 100 | 心 heart | A few wide, faint psychic bands | Bands ripple out | Bands drift |
+| Parasyte | 寄 from 寄生 | One cell with an eye | Cell swells in, the eye opens | Cell squashes, the eye looks around and blinks |
+| Jujutsu Kaisen | 呪 curse | Brushed ink circle, one red orb | Circle brushes itself closed | Orb goes round |
+| Demon Slayer | 刃 blade | One brushed arc | Arc slashes across | Arc sways |
+| Naruto | 忍 endure | Large brushed spiral | Spiral unwinds | Spiral sways |
+| One Piece | 海 sea | Calm sea with one small boat | Sea rises | Boat bobs |
 
 All shapes are original. No logos, faces, or costume patterns (see plan.md, Copyright).
 
@@ -74,7 +75,7 @@ Bundled, so nothing is fetched at runtime.
 |---|---|---|
 | Quote | Barlow Condensed | 40 / 600, line height 1.12; step down to 34, then 28, to fit |
 | Character | Barlow Condensed | 24 / 600 |
-| Anime name | Barlow Condensed | 16 / 500, uppercase |
+| Anime name, same line | Barlow Condensed | 20 / 500 |
 | Button | Barlow Condensed | 20 / 600 |
 | Kanji | Dela Gothic One, subset to the nine glyphs above | 1.02 × screen width |
 
@@ -82,32 +83,35 @@ Condensed letters recall title cards and fit big text on a narrow phone. Respect
 scaling: if the quote still does not fit at 28, the text block scrolls; it is never cut off.
 
 ## Motion
-### New Quote (2400 ms in total)
+### New Quote (1800 ms in total)
 | Time | What happens |
 |---|---|
-| 0–330 ms | Button presses to 0.96, light haptic. Old text fades and lifts 12 dp |
-| 180–1425 ms | Next world floods out of the button as a circle with a rough ink edge, `easeInOutCubic` |
-| 975–2400 ms | The new world's entrance plays. Words rise 16 dp and fade in, up to 80 ms apart, `easeOutCubic` (stagger compressed so long quotes still finish on time) |
-| 900–1650 ms | Portrait slides in from the left and fades in, `easeOutCubic` |
-| 1650–2400 ms | Accent bar grows, then the character name fades in |
+| 0–250 ms | Button presses to 0.96, light haptic. Old text fades and lifts 12 dp |
+| 135–1070 ms | Next world floods out of the button as a circle with a rough ink edge, no rim or droplets, `easeInOutCubic` |
+| 675–1240 ms | Portrait slides in from the left and fades in, `easeOutCubic` |
+| 730–1800 ms | The signature plays its entrance. Words rise 16 dp and fade in, up to 60 ms apart, `easeOutCubic` (stagger compressed so long quotes still finish on time) |
+| 1350–1800 ms | The name line fades in |
 
-- Taps during the first 1425 ms are ignored; after that a tap starts the next quote at once.
-- The first quote floods from the centre, under the last pieces of the logo intro.
+- Taps during the first 1070 ms are ignored; after that a tap starts the next quote at once.
+- The first quote takes 2400 ms instead and has no ink flood: the logo intro fades into its
+  plain colour, then the signature fades in with the portrait.
 - Entrances that reveal text (Death Note, Solo Leveling) replace the word stagger.
 
-### Logo intro (4700 ms, once when the app opens)
-The name stands in two rows, KOTO over DAMA, in Dela Gothic One on `#0D0D12`.
+### Logo intro (3250 ms, once when the app opens)
+The name stands small (60% of the width) in two rows, KOTO over DAMA, in Dela Gothic One on `#0D0D12`. Only the
+icon's colours: KOTO in pink `#FD2068`, DAMA in cream `#FDF1DE`.
 
 | Time | What happens |
 |---|---|
-| 0–300 ms | Thin outline of all eight letters |
-| 300–2020 ms | Two letters at a time, KO, TO, DA, MA: each pair lands in its own colour with impact lines, then cools to white as the next one lights up |
-| 2150–3700 ms | Five colours sweep across the whole name in turn, each from another side, ending in white; 言霊 appears below |
-| 3800 ms | A blade crosses the screen and the two halves slip apart |
-| 3960–4700 ms | The name bursts into coloured pieces; the first quote starts underneath |
+| 0–200 ms | Plain dark screen, the same as the splash |
+| 200–900 ms | The name appears from left to right in one sweep with a soft edge, `easeInOutCubic` |
+| 900–1400 ms | It holds still |
+| 1400–2700 ms | Fire climbs the screen once and burns the name away: three smooth tongues, pink with a cream border. Everything below is solid pink |
+| 2700–2800 ms | The pink holds still while the first quote is built, so that the fire does not stutter |
+| 2800–3250 ms | The pink fades into the plain colour of the first world |
 
-A tap skips to the blade. With reduced motion the intro is left out. Only the letters change
-colour, never the whole screen.
+A tap skips to the fire. With reduced motion the intro is left out. Keep it to these
+movements: no cuts, brush strokes, sparks, smoke, glow or extra text.
 
 ### Sound
 Made from scratch by `tool/make_sounds.py`, so there is no licence to worry about.
@@ -115,21 +119,20 @@ Made from scratch by `tool/make_sounds.py`, so there is no licence to worry abou
 | When | Sound |
 |---|---|
 | A tap on New Quote that is accepted | Wooden tick and an ink drop |
-| Each letter pair lands | Drum hit, higher each time |
-| Each colour sweeps across | Rush of air, higher each time |
-| The blade, 3800 ms | Slash, then the name shattering |
+| The name sweeps in, 200 ms | Rush of air |
+| The fire, 1400 ms | Soft whoosh with a few crackles |
 
 Quiet when the phone is on silent or vibrate. Uses the media volume and does not stop the user's
-own music. Skipping the intro leaves only the slash.
+own music. Skipping the intro leaves only the second one.
 
 ### Idle
 One shared 10 s loop, small movement; it must join up where it restarts. Pause when the app is in the background.
 
 ### Reduced motion
-When `MediaQuery.disableAnimations` is true: 200 ms cross-fade, no flood, kick, counter or idle.
+When `MediaQuery.disableAnimations` is true: 200 ms cross-fade, no flood or idle.
 
 ### Flashing
-No full-screen flashing or strobing in any world. One kick or flood per tap only.
+No full-screen flashing or strobing in any world. One flood per tap only.
 
 ## Performance
 - Target 60 fps on a mid-range phone, in profile mode.

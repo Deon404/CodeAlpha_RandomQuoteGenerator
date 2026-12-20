@@ -15,7 +15,8 @@ enum QuietZone {
   full,
 }
 
-/// Everything behind the words: the world's colour, giant kanji and pattern.
+/// Everything behind the words: the world's colour and pattern, and a giant
+/// kanji where no portrait is shown.
 class WorldBackground extends StatelessWidget {
   const WorldBackground({
     super.key,
@@ -89,7 +90,6 @@ class WorldBackground extends StatelessWidget {
           ColoredBox(color: world.background),
           if (still != null)
             RepaintBoundary(child: CustomPaint(painter: still)),
-          if (quiet == QuietZone.none) kanji,
           if (moving != null)
             RepaintBoundary(child: CustomPaint(painter: moving)),
           if (quiet != QuietZone.none) ...[_wash(), kanji],

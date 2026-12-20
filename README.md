@@ -13,7 +13,7 @@ Built with Flutter for the CodeAlpha App Development internship
 ## Features
 
 - 54 quotes with the speaker's name, six from each of nine anime
-- Nine worlds, each with its own colours, kanji and moving background, all drawn in code
+- Nine worlds, each with its own colours and one moving signature shape, all drawn in code
 - Shuffled so that no quote repeats until all 54 have been shown
 - Animated logo intro (tap to skip), with sound and haptics
 - Sounds stay off when the phone is on silent or vibrate

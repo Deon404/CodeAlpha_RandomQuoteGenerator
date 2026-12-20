@@ -25,7 +25,7 @@ class MainActivity : FlutterActivity() {
         this.pool = pool
         val loader = FlutterInjector.instance().flutterLoader()
         // Same names as the AppSound enum in lib/core/app_sound.dart.
-        val sounds = listOf("tap", "hit", "swish", "slash").associateWith { name ->
+        val sounds = listOf("tap", "swish", "burn").associateWith { name ->
             assets.openFd(loader.getLookupKeyForAsset("assets/sounds/$name.wav"))
                 .use { pool.load(it, 1) }
         }
